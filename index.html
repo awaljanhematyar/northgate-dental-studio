@@ -4,143 +4,365 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Northgate Dental Studio — Demo Website</title>
-<meta name="description" content="Demo website for a modern dental clinic: treatments, online appointment request, opening hours and contact.">
+<meta name="description" content="Premium demo website for a modern dental clinic: 3D hero, treatments, online appointment request, opening hours and FAQ. Sample concept by Awal Jan Hematyar.">
 <style>
-:root{--ink:#12303a;--teal:#0e7c86;--teal2:#0a5f68;--mint:#e7f5f3;--sand:#f7f3ec;--line:#d8e6e4;--muted:#5b737a;--radius:18px}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.55}
-a{color:inherit;text-decoration:none}.wrap{max-width:1120px;margin:auto;padding:0 22px}
-header{position:sticky;top:0;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:10}
+:root{
+  --ink:#0b2530;--ink2:#12303a;--teal:#0e7c86;--teal2:#0a5f68;--cyan:#37c8d9;
+  --mint:#e7f5f3;--sand:#f7f3ec;--line:#d8e6e4;--muted:#5b737a;--radius:20px;
+  --shadow:0 24px 60px rgba(11,37,48,.14);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1160px;margin:auto;padding:0 22px}
+.samplebar{background:var(--ink);color:#cfeef2;text-align:center;font-size:.86rem;padding:9px 16px;position:relative;z-index:30}
+.samplebar strong{color:#fff}
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.82);backdrop-filter:blur(14px);border-bottom:1px solid rgba(216,230,228,.8)}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:15px 0}
-.logo{font-weight:800;letter-spacing:-.02em;font-size:1.12rem}.logo span{color:var(--teal)}
-.links{display:flex;gap:24px;color:var(--muted);font-weight:600;font-size:.95rem}.links a:hover{color:var(--teal)}
-.btn{display:inline-block;background:var(--teal);color:#fff;padding:12px 20px;border-radius:999px;font-weight:700;border:0;cursor:pointer;font-size:.98rem}
-.btn:hover{background:var(--teal2)}.btn.ghost{background:#fff;color:var(--teal);border:1.5px solid var(--teal)}
-.hero{background:linear-gradient(135deg,var(--mint),#fff 62%,var(--sand));padding:72px 0 62px}
-.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:.78rem;font-weight:800;color:var(--teal)}
-h1{font-size:clamp(2.3rem,5.4vw,4rem);line-height:1.04;letter-spacing:-.035em;margin:.35em 0 .3em;max-width:13ch}
-.lead{font-size:1.14rem;color:var(--muted);max-width:56ch}
-.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center}
-.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:0 18px 45px rgba(18,48,58,.08)}
-.card h2{margin-top:0;letter-spacing:-.02em}
-label{display:block;font-weight:700;font-size:.9rem;margin:14px 0 6px}
-input,select,textarea{width:100%;padding:12px 13px;border:1.5px solid var(--line);border-radius:12px;font:inherit;background:#fff}
+.logo{white-space:nowrap;font-weight:800;letter-spacing:-.02em;font-size:1.14rem;display:flex;align-items:center;gap:10px}
+.logo-mark{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,var(--cyan),var(--teal2));display:grid;place-items:center;color:#fff;font-size:1rem;box-shadow:0 10px 24px rgba(14,124,134,.35)}
+.logo span{color:var(--teal)}
+.links{display:flex;gap:26px;color:var(--muted);font-weight:600;font-size:.95rem}
+.links a{transition:color .2s}.links a:hover{color:var(--teal)}
+.btn{white-space:nowrap;display:inline-block;background:linear-gradient(135deg,var(--teal),var(--teal2));color:#fff;padding:13px 24px;border-radius:999px;font-weight:700;border:0;cursor:pointer;font-size:.98rem;box-shadow:0 14px 30px rgba(14,124,134,.32);transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 18px 38px rgba(14,124,134,.4)}
+.btn.ghost{background:rgba(255,255,255,.75);color:var(--teal2);border:1.5px solid var(--line);box-shadow:none}
+/* ---------- 3D hero ---------- */
+.hero{position:relative;padding:84px 0 96px;background:radial-gradient(900px 520px at 85% -10%,#bdeef3 0%,transparent 55%),radial-gradient(700px 500px at -10% 110%,#f3e8d5 0%,transparent 55%),linear-gradient(160deg,#eaf7f5,#fff 58%,var(--sand));overflow:hidden}
+#scene{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.12fr .88fr;gap:48px;align-items:center;perspective:1200px}
+.eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:.78rem;font-weight:800;color:var(--teal);display:inline-flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:34px;height:2px;background:var(--teal);border-radius:2px}
+h1{font-size:clamp(2.5rem,5.6vw,4.3rem);line-height:1.02;letter-spacing:-.038em;margin:.32em 0 .3em;max-width:12.5ch}
+h1 .grad{background:linear-gradient(92deg,var(--teal),var(--cyan) 60%,#7ad9c2);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:1.15rem;color:var(--muted);max-width:54ch}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+.trust{display:flex;gap:28px;flex-wrap:wrap;margin-top:40px}
+.trust div strong{display:block;font-size:1.35rem;letter-spacing:-.02em}
+.trust div span{color:var(--muted);font-size:.88rem;font-weight:600}
+.stage{position:relative;transform-style:preserve-3d;transition:transform .35s ease-out;will-change:transform}
+.glass{background:rgba(255,255,255,.72);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.9);border-radius:26px;box-shadow:var(--shadow);padding:28px;transform:translateZ(46px)}
+.glass h2{margin:.1em 0 .2em;letter-spacing:-.025em;font-size:1.45rem}
+.chip{display:inline-block;background:var(--mint);color:var(--teal2);font-weight:800;font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border-radius:999px}
+.float-card{position:absolute;background:#fff;border-radius:18px;box-shadow:0 20px 44px rgba(11,37,48,.16);padding:14px 18px;font-weight:700;font-size:.92rem;display:flex;align-items:center;gap:11px;animation:floaty 5.5s ease-in-out infinite;z-index:2}
+.float-card small{display:block;color:var(--muted);font-weight:600;font-size:.8rem}
+.float-card .dot{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--mint);color:var(--teal2);font-size:1.05rem;flex:none}
+.fc1{top:-26px;right:6px;transform:translateZ(90px)}
+.fc2{bottom:-24px;left:-14px;animation-delay:-2.6s;transform:translateZ(80px)}
+@keyframes floaty{0%,100%{margin-top:0}50%{margin-top:-11px}}
+label{display:block;font-weight:700;font-size:.9rem;margin:15px 0 6px}
+input,select,textarea{width:100%;padding:12px 13px;border:1.5px solid var(--line);border-radius:12px;font:inherit;background:rgba(255,255,255,.92)}
 input:focus,select:focus,textarea:focus{outline:2px solid var(--teal);border-color:transparent}
-.slots{display:flex;flex-wrap:wrap;gap:8px}.slot{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;cursor:pointer;font-weight:700}
+.slots{display:flex;flex-wrap:wrap;gap:8px}
+.slot{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 15px;cursor:pointer;font-weight:700;font:inherit;font-size:.92rem;transition:all .18s}
+.slot:hover{border-color:var(--teal)}
 .slot[aria-pressed="true"]{background:var(--teal);color:#fff;border-color:var(--teal)}
-.note{font-size:.86rem;color:var(--muted)}#done{display:none;background:var(--mint);border-radius:12px;padding:14px;margin-top:16px;font-weight:600}
-section{padding:66px 0}h2.title{font-size:clamp(1.7rem,3.4vw,2.5rem);letter-spacing:-.03em;margin:.2em 0 .35em}
-.sub{color:var(--muted);max-width:62ch}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
-.treat{border:1px solid var(--line);border-radius:var(--radius);padding:24px;background:#fff}
-.treat .icon{font-size:1.7rem}.treat h3{margin:.5em 0 .3em}.treat p{color:var(--muted);margin:0}
-.treat button{margin-top:16px;background:none;border:0;color:var(--teal);font-weight:800;cursor:pointer;padding:0;font-size:.95rem}
-.band{background:var(--ink);color:#fff}.band .sub{color:#bcd2d6}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
-.step{border:1px solid rgba(255,255,255,.18);border-radius:var(--radius);padding:24px}.step b{color:#7fd1d9;font-size:1.4rem}
-.faq details{border-bottom:1px solid var(--line);padding:18px 2px}.faq summary{font-weight:750;cursor:pointer}.faq p{color:var(--muted)}
-.hours{display:grid;grid-template-columns:1fr 1fr;gap:18px}.hours .card{box-shadow:none}
-footer{background:var(--sand);padding:38px 0;color:var(--muted);font-size:.92rem}
-@media(max-width:820px){.links{display:none}.hero-grid,.grid,.steps,.hours{grid-template-columns:1fr}.hero{padding:48px 0}}
+.note{font-size:.86rem;color:var(--muted)}
+#done{display:none;background:var(--mint);border-radius:12px;padding:14px;margin-top:16px;font-weight:600}
+
+.orb{position:absolute;border-radius:50%;pointer-events:none;filter:saturate(1.1)}
+.orb1{width:340px;height:340px;right:-90px;top:-110px;background:radial-gradient(circle at 32% 30%,#d9fbff,#37c8d9 46%,#0a5f68 100%);opacity:.5;box-shadow:inset -30px -40px 70px rgba(10,95,104,.45),0 40px 80px rgba(55,200,217,.35);animation:floaty 7s ease-in-out infinite}
+.orb2{width:170px;height:170px;left:-60px;top:120px;background:radial-gradient(circle at 32% 30%,#ffffff,#9fe3ea 48%,#0e7c86 100%);opacity:.55;box-shadow:inset -18px -24px 44px rgba(10,95,104,.4),0 30px 60px rgba(14,124,134,.3);animation:floaty 6s ease-in-out infinite;animation-delay:-2s}
+.orb3{width:96px;height:96px;left:44%;bottom:-34px;background:radial-gradient(circle at 32% 30%,#fff7e6,#e8c98f 55%,#b98a3e 100%);opacity:.65;box-shadow:inset -12px -16px 30px rgba(140,100,40,.4),0 24px 44px rgba(185,138,62,.35);animation:floaty 5.4s ease-in-out infinite;animation-delay:-1.2s}
+.ring{position:absolute;width:230px;height:230px;border-radius:50%;border:34px solid rgba(55,200,217,.28);right:26%;top:-120px;pointer-events:none;transform:rotateX(58deg) rotateZ(-18deg);box-shadow:0 34px 60px rgba(55,200,217,.25)}
+/* ---------- sections ---------- */
+section{padding:78px 0}
+h2.title{font-size:clamp(1.85rem,3.6vw,2.65rem);letter-spacing:-.032em;margin:.18em 0 .32em;line-height:1.1}
+.sub{color:var(--muted);max-width:64ch;font-size:1.05rem}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:40px;perspective:1100px}
+.tcard{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px;transition:transform .3s ease,box-shadow .3s ease;transform-style:preserve-3d}
+.tcard:hover{transform:translateY(-8px) rotateX(3deg) rotateY(-3deg);box-shadow:var(--shadow)}
+.tcard .icon{width:52px;height:52px;border-radius:16px;background:linear-gradient(135deg,var(--mint),#d3f0ee);display:grid;place-items:center;font-size:1.4rem;margin-bottom:16px}
+.tcard h3{margin:.1em 0 .35em;letter-spacing:-.02em;font-size:1.18rem}
+.tcard p{color:var(--muted);margin:0}
+.tcard .price{margin-top:16px;font-weight:800;color:var(--teal2)}
+.why{background:linear-gradient(165deg,var(--ink),var(--ink2) 55%,#0d3d47);color:#eaf6f7;border-radius:34px;padding:60px;margin:0 22px;position:relative;overflow:hidden}
+.why::after{content:"";position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(55,200,217,.32),transparent 65%);top:-220px;right:-140px}
+.why .sub{color:#b9d6da}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:38px;position:relative;z-index:1}
+.why-grid h3{letter-spacing:-.02em;margin:.4em 0 .3em}
+.why-grid p{color:#b9d6da;margin:0}
+.why-grid .num{font-size:.82rem;font-weight:800;letter-spacing:.14em;color:var(--cyan)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.hours{width:100%;border-collapse:collapse;margin-top:18px}
+.hours td{padding:11px 4px;border-bottom:1px solid var(--line)}
+.hours td:last-child{text-align:right;font-weight:700}
+details{border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:14px;background:#fff}
+summary{font-weight:800;cursor:pointer;letter-spacing:-.01em}
+details p{color:var(--muted);margin:.6em 0 0}
+.cta-band{background:linear-gradient(120deg,var(--teal),var(--teal2));color:#fff;border-radius:34px;padding:56px;margin:0 22px 84px;text-align:center;box-shadow:0 30px 70px rgba(10,95,104,.35)}
+.cta-band h2{font-size:clamp(1.8rem,3.4vw,2.5rem);letter-spacing:-.03em;margin:.1em 0 .3em}
+.cta-band p{color:#d7f2f0;max-width:56ch;margin:0 auto 26px}
+.cta-band .btn{background:#fff;color:var(--teal2)}
+footer{border-top:1px solid var(--line);padding:38px 0;color:var(--muted);font-size:.94rem}
+.foot{display:flex;justify-content:space-between;gap:22px;flex-wrap:wrap}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.float-card{animation:none}html{scroll-behavior:auto}}
+@media (max-width:900px){
+  .hero-grid,.split{grid-template-columns:1fr}
+  .grid,.why-grid{grid-template-columns:1fr 1fr}
+  .links{display:none}
+  .why,.cta-band{padding:40px 26px;margin-left:14px;margin-right:14px}
+  .fc2{left:0}
+}
+@media (max-width:560px){
+  .logo{font-size:1rem}.nav .btn{padding:11px 17px}
+  .grid,.why-grid{grid-template-columns:1fr}
+  .hero{padding:52px 0 72px}
+  section{padding:56px 0}
+  .fc1{right:0;top:-18px}
+  .orb1{opacity:.28;width:240px;height:240px;right:-120px}
+  .orb2{opacity:.3}
+  .ring{display:none}
+  .trust{gap:20px}
+}
 </style>
 </head>
 <body>
-<header><div class="wrap nav">
-  <a class="logo" href="#">Northgate <span>Dental Studio</span></a>
-  <nav class="links"><a href="#treatments">Treatments</a><a href="#visit">Your visit</a><a href="#faq">Questions</a><a href="#contact">Contact</a></nav>
-  <a class="btn" href="#book">Book a visit</a>
-</div></header>
+<div class="samplebar"><strong>Demo concept</strong> — sample website built by Awal Jan Hematyar to show what a modern dental clinic site can look like. Sample name, hours and contact details.</div>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#"><span class="logo-mark" aria-hidden="true">✦</span>Northgate <span>Dental Studio</span></a>
+    <nav class="links" aria-label="Main">
+      <a href="#treatments">Treatments</a>
+      <a href="#why">Why us</a>
+      <a href="#hours">Opening hours</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn" href="#book">Book a visit</a>
+  </div>
+</header>
 
 <main>
-<div class="hero"><div class="wrap hero-grid">
-  <div>
-    <div class="eyebrow">Gentle, modern dentistry</div>
-    <h1>A healthier smile, without the stress.</h1>
-    <p class="lead">Check-ups, cleaning, whitening and implants — explained clearly, priced honestly, and booked in under a minute. New patients welcome.</p>
-    <p><a class="btn" href="#book">Request an appointment</a> <a class="btn ghost" href="#treatments">See treatments</a></p>
-    <p class="note">Same-week appointments · Evening slots twice a week · Clear prices before treatment starts</p>
-  </div>
-  <form class="card" id="book" novalidate>
-    <h2>Request an appointment</h2>
-    <label for="name">Your name</label><input id="name" required autocomplete="name" placeholder="Full name">
-    <label for="phone">Phone or WhatsApp</label><input id="phone" required autocomplete="tel" placeholder="+44 ...">
-    <label for="treatment">Treatment</label>
-    <select id="treatment"><option>Check-up &amp; clean</option><option>Teeth whitening</option><option>Dental implant consultation</option><option>Braces / clear aligners</option><option>Tooth pain — urgent</option><option>Children's dentistry</option></select>
-    <label>Preferred time</label>
-    <div class="slots" id="slots">
-      <button type="button" class="slot" aria-pressed="true">Morning</button>
-      <button type="button" class="slot" aria-pressed="false">Afternoon</button>
-      <button type="button" class="slot" aria-pressed="false">Evening</button>
+  <div class="hero">
+    <div class="orb orb1" aria-hidden="true"></div><div class="orb orb2" aria-hidden="true"></div><div class="orb orb3" aria-hidden="true"></div><div class="ring" aria-hidden="true"></div><canvas id="scene" aria-hidden="true"></canvas>
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Modern family dentistry</span>
+        <h1>A calmer way to <span class="grad">care for your smile</span></h1>
+        <p class="lead">Gentle check-ups, clear prices and online booking that takes under a minute — no phone queues, no surprises. New patients welcome.</p>
+        <div class="hero-cta">
+          <a class="btn" href="#book">Request an appointment</a>
+          <a class="btn ghost" href="#treatments">See treatments</a>
+        </div>
+        <div class="trust">
+          <div><strong>4.9 / 5</strong><span>patient rating</span></div>
+          <div><strong>Same week</strong><span>appointments</span></div>
+          <div><strong>Clear prices</strong><span>before treatment</span></div>
+        </div>
+      </div>
+
+      <div class="stage" id="stage">
+        <div class="float-card fc1"><span class="dot" aria-hidden="true">✓</span><span>Appointment confirmed<small>Tomorrow, 10:30</small></span></div>
+        <div class="float-card fc2"><span class="dot" aria-hidden="true">★</span><span>“Gentlest dentist I know”<small>Verified patient review</small></span></div>
+        <div class="glass" id="book">
+          <span class="chip">Online booking</span>
+          <h2>Request an appointment</h2>
+          <p class="note">Tell us what you need and we reply on WhatsApp to confirm your time.</p>
+          <form id="bookForm">
+            <label for="name">Your name</label>
+            <input id="name" name="name" autocomplete="name" required placeholder="e.g. Sara Ahmed">
+            <label for="phone">WhatsApp number</label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" required placeholder="+44 ...">
+            <label for="treatment">Treatment</label>
+            <select id="treatment" name="treatment">
+              <option>Check-up &amp; clean</option>
+              <option>Tooth pain / emergency</option>
+              <option>Whitening</option>
+              <option>Implants consultation</option>
+              <option>Children's dentistry</option>
+              <option>Something else</option>
+            </select>
+            <label>Preferred time</label>
+            <div class="slots" role="group" aria-label="Preferred time">
+              <button type="button" class="slot" aria-pressed="true">Morning</button>
+              <button type="button" class="slot" aria-pressed="false">Afternoon</button>
+              <button type="button" class="slot" aria-pressed="false">Evening</button>
+              <button type="button" class="slot" aria-pressed="false">Saturday</button>
+            </div>
+            <p style="margin-top:20px"><button class="btn" type="submit" style="width:100%">Send request</button></p>
+            <div id="done" role="status">Thank you — in a live clinic site this request would now be sent to the practice. This is a demo, so nothing was sent.</div>
+          </form>
+        </div>
+      </div>
     </div>
-    <p style="margin-top:20px"><button class="btn" type="submit" style="width:100%">Send request</button></p>
-    <p class="note">Demo form — in the live version this goes straight to the clinic by email or WhatsApp.</p>
-    <div id="done" role="status"></div>
-  </form>
-</div></div>
-
-<section id="treatments"><div class="wrap">
-  <div class="eyebrow">Treatments</div><h2 class="title">Everything your smile needs, in one place</h2>
-  <p class="sub">Tap a treatment and it is added to the booking form for you — no phone tag, no waiting on hold.</p>
-  <div class="grid" id="treatGrid"></div>
-</div></section>
-
-<section class="band" id="visit"><div class="wrap">
-  <div class="eyebrow" style="color:#7fd1d9">Your visit</div><h2 class="title">Three simple steps</h2>
-  <p class="sub">Most patients tell us the hardest part was deciding to come. We make the rest easy.</p>
-  <div class="steps">
-    <div class="step"><b>1</b><h3>Book online</h3><p>Pick a treatment and a time that suits you. We confirm by message the same day.</p></div>
-    <div class="step"><b>2</b><h3>Clear plan &amp; price</h3><p>You see exactly what we recommend and what it costs — before anything starts.</p></div>
-    <div class="step"><b>3</b><h3>Gentle treatment</h3><p>Modern, pain-free techniques, and a reminder before your next check-up.</p></div>
   </div>
-</div></section>
 
-<section class="faq" id="faq"><div class="wrap">
-  <div class="eyebrow">Questions</div><h2 class="title">Before you ask</h2>
-  <details><summary>Do you accept new patients?</summary><p>Yes. Your first visit includes a full check-up, X-rays if needed, and a written treatment plan with prices.</p></details>
-  <details><summary>What if I have tooth pain today?</summary><p>Choose “Tooth pain — urgent” in the booking form or call us. We keep emergency slots every day.</p></details>
-  <details><summary>Can I pay in instalments?</summary><p>For larger treatments such as implants and aligners, monthly payment plans are available. Ask us at your consultation.</p></details>
-  <details><summary>Is parking available?</summary><p>Yes — free patient parking is available next to the clinic, with step-free access throughout.</p></details>
-</div></section>
+  <section id="treatments">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="eyebrow">Treatments</span>
+        <h2 class="title">Everything your family needs, in one place</h2>
+        <p class="sub">Transparent starting prices, honest advice, and treatment plans explained in plain language before anything begins.</p>
+      </div>
+      <div class="grid">
+        <article class="tcard reveal"><div class="icon" aria-hidden="true">🪥</div><h3>Check-up &amp; clean</h3><p>Full examination, digital X-rays where needed, and a gentle scale and polish.</p><p class="price">From £45</p></article>
+        <article class="tcard reveal"><div class="icon" aria-hidden="true">✨</div><h3>Teeth whitening</h3><p>Safe, dentist-led whitening with custom trays and results you can see in days.</p><p class="price">From £249</p></article>
+        <article class="tcard reveal"><div class="icon" aria-hidden="true">🦷</div><h3>Dental implants</h3><p>Natural-looking replacements for missing teeth, planned digitally from start to finish.</p><p class="price">Free consultation</p></article>
+        <article class="tcard reveal"><div class="icon" aria-hidden="true">🧒</div><h3>Children's dentistry</h3><p>Patient, friendly visits that help children feel safe at the dentist from day one.</p><p class="price">From £25</p></article>
+        <article class="tcard reveal"><div class="icon" aria-hidden="true">🚑</div><h3>Emergency care</h3><p>Tooth pain, broken teeth and lost fillings — same-day slots kept open every morning.</p><p class="price">From £60</p></article>
+        <article class="tcard reveal"><div class="icon" aria-hidden="true">😁</div><h3>Clear aligners</h3><p>Discreet straightening with a 3D preview of your future smile before you commit.</p><p class="price">Free smile scan</p></article>
+      </div>
+    </div>
+  </section>
 
-<section id="contact" style="padding-top:0"><div class="wrap hours">
-  <div class="card"><h2>Opening hours</h2><p>Monday – Friday<br><strong>8:30 – 18:00</strong></p><p>Tuesday &amp; Thursday evenings<br><strong>until 20:00</strong></p><p>Saturday<br><strong>9:00 – 14:00</strong></p></div>
-  <div class="card"><h2>Find us</h2><p>Northgate Dental Studio<br>12 Market Street<br>Your City</p><p><strong>Phone / WhatsApp:</strong> +44 0000 000000<br><strong>Email:</strong> hello@yourclinic.example</p><p class="note">In the live version: real address, tap-to-call, WhatsApp button and Google Maps directions.</p></div>
-</div></section>
+  <div class="why reveal" id="why">
+    <span class="eyebrow" style="color:var(--cyan)">Why patients stay</span>
+    <h2 class="title">Dentistry without the dread</h2>
+    <p class="sub">Most people put off the dentist because of uncertainty. We remove it: you always know the plan, the price and the next step.</p>
+    <div class="why-grid">
+      <div><span class="num">01</span><h3>Clear prices first</h3><p>A written plan with exact costs before treatment — no surprise bills, ever.</p></div>
+      <div><span class="num">02</span><h3>Gentle, unhurried care</h3><p>Longer appointments, pain-free techniques and breaks whenever you need them.</p></div>
+      <div><span class="num">03</span><h3>Booking that respects you</h3><p>Request online in under a minute and get a WhatsApp confirmation the same day.</p></div>
+    </div>
+  </div>
+
+  <section id="hours">
+    <div class="wrap split">
+      <div class="reveal">
+        <span class="eyebrow">Visit us</span>
+        <h2 class="title">Opening hours</h2>
+        <p class="sub">Evening and Saturday appointments for people who work weekdays. Sample address shown for the demo.</p>
+        <table class="hours">
+          <tr><td>Monday – Thursday</td><td>8:30 – 19:00</td></tr>
+          <tr><td>Friday</td><td>8:30 – 17:30</td></tr>
+          <tr><td>Saturday</td><td>9:00 – 14:00</td></tr>
+          <tr><td>Sunday</td><td>Closed</td></tr>
+        </table>
+        <p class="note" style="margin-top:16px">12 Northgate Parade (sample address) · hello@example-clinic.com · +44 20 7946 0000</p>
+      </div>
+      <div class="reveal" id="faq">
+        <span class="eyebrow">Questions</span>
+        <h2 class="title">Before your visit</h2>
+        <details><summary>Are you accepting new patients?</summary><p>Yes — new patients can usually be seen within the same week. Request a time above and we will confirm on WhatsApp.</p></details>
+        <details><summary>What if I am nervous about treatment?</summary><p>Tell us when you book. We allow extra time, explain every step, and stop whenever you raise a hand.</p></details>
+        <details><summary>Do you offer payment plans?</summary><p>Larger treatments can be split into monthly payments at 0% interest, agreed in writing before we start.</p></details>
+        <details><summary>What counts as a dental emergency?</summary><p>Severe pain, swelling, a knocked-out or broken tooth. Call in the morning and we will do our best to see you the same day.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta-band reveal">
+    <h2>Your smile deserves a website like this</h2>
+    <p>This is a sample concept. A real clinic site would carry your name, your team, your reviews and your booking system — built to turn visitors into patients.</p>
+    <a class="btn" href="https://hematyar-professional-portfolio.vercel.app/" target="_blank" rel="noopener">See more work by Awal Jan Hematyar</a>
+  </div>
 </main>
 
-<footer><div class="wrap">
-  <strong>Northgate Dental Studio</strong> — demo website built by Awal Jan Hematyar to show what a clinic website can look like. Sample name, hours and contact details; replaced with the clinic's real information in the live version.
-  <br>Portfolio: <a href="https://hematyar-professional-portfolio.vercel.app/" style="color:var(--teal);font-weight:700">hematyar-professional-portfolio.vercel.app</a>
-</div></footer>
+<footer>
+  <div class="wrap foot">
+    <span><strong>Northgate Dental Studio</strong> — demo concept, not a real clinic.</span>
+    <span>Designed &amp; built by <a href="https://hematyar-professional-portfolio.vercel.app/" target="_blank" rel="noopener" style="color:var(--teal2);font-weight:700">Awal Jan Hematyar</a></span>
+  </div>
+</footer>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
-const treatments=[
- ["🦷","Check-up & clean","A full examination, professional cleaning and honest advice — the foundation of a healthy smile."],
- ["✨","Teeth whitening","Safe, dentist-led whitening for a brighter smile in one visit, with results that last."],
- ["🔩","Dental implants","A permanent, natural-feeling replacement for missing teeth, planned in 3D for precision."],
- ["😁","Clear aligners","Straighten your teeth discreetly, with removable aligners and a preview of your future smile."],
- ["👧","Children's dentistry","Friendly, patient care that helps children feel relaxed about the dentist from day one."],
- ["🚑","Emergency care","Tooth pain, a broken tooth or a lost filling — same-day emergency appointments."]];
-const grid=document.getElementById('treatGrid');
-treatments.forEach(([icon,name,text])=>{
-  const d=document.createElement('article');d.className='treat';
-  d.innerHTML=`<div class="icon">${icon}</div><h3>${name}</h3><p>${text}</p>`;
-  const b=document.createElement('button');b.textContent='Book this →';
-  b.onclick=()=>{const s=document.getElementById('treatment');
-    [...s.options].forEach(o=>{if(name.toLowerCase().includes(o.text.split(' ')[0].toLowerCase().replace('&',''))||o.text.toLowerCase().includes(name.split(' ')[0].toLowerCase()))s.value=o.value||o.text;});
-    document.getElementById('book').scrollIntoView({behavior:'smooth'});};
-  d.appendChild(b);grid.appendChild(d);});
-let slot='Morning';
-document.querySelectorAll('.slot').forEach(b=>b.onclick=()=>{
-  document.querySelectorAll('.slot').forEach(x=>x.setAttribute('aria-pressed','false'));
-  b.setAttribute('aria-pressed','true');slot=b.textContent;});
-document.getElementById('book').addEventListener('submit',e=>{
-  e.preventDefault();
-  const name=document.getElementById('name').value.trim();
-  const phone=document.getElementById('phone').value.trim();
-  const done=document.getElementById('done');done.style.display='block';
-  if(!name||!phone){done.textContent='Please add your name and phone number so the clinic can confirm.';return;}
-  const t=document.getElementById('treatment').value;
-  done.textContent=`Thank you, ${name}. Your request for “${t}” (${slot.toLowerCase()}) is ready — in the live version the clinic receives it instantly and confirms by message.`;});
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* scroll reveal */
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } });
+  }, {threshold:.14});
+  document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
+
+  /* booking slots + form */
+  var slots = document.querySelectorAll(".slot");
+  slots.forEach(function(s){
+    s.addEventListener("click", function(){
+      slots.forEach(function(x){ x.setAttribute("aria-pressed","false"); });
+      s.setAttribute("aria-pressed","true");
+    });
+  });
+  document.getElementById("bookForm").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    document.getElementById("done").style.display = "block";
+  });
+
+  /* 3D tilt on the booking stage */
+  var stage = document.getElementById("stage");
+  if(!reduced && window.matchMedia("(pointer:fine)").matches){
+    var hero = document.querySelector(".hero");
+    hero.addEventListener("mousemove", function(ev){
+      var r = hero.getBoundingClientRect();
+      var x = (ev.clientX - r.left) / r.width - .5;
+      var y = (ev.clientY - r.top) / r.height - .5;
+      stage.style.transform = "rotateY(" + (x*9) + "deg) rotateX(" + (-y*7) + "deg)";
+      mouse.x = x; mouse.y = y;
+    });
+    hero.addEventListener("mouseleave", function(){ stage.style.transform = ""; });
+  }
+
+  /* Three.js hero scene: floating glass-like shapes with depth */
+  var mouse = {x:0, y:0};
+  var canvas = document.getElementById("scene");
+  if(!window.THREE || reduced){ canvas.style.display = "none"; return; }
+  try{
+    var renderer = new THREE.WebGLRenderer({canvas:canvas, alpha:true, antialias:true});
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    var scene = new THREE.Scene();
+    var camera = new THREE.PerspectiveCamera(45, 1, .1, 100);
+    camera.position.z = 14;
+
+    scene.add(new THREE.AmbientLight(0xffffff, .75));
+    var key = new THREE.DirectionalLight(0xffffff, .9); key.position.set(6,8,8); scene.add(key);
+    var rim = new THREE.PointLight(0x37c8d9, 1.1, 40); rim.position.set(-8,-4,6); scene.add(rim);
+
+    var group = new THREE.Group(); scene.add(group);
+    function mat(color, op){
+      return new THREE.MeshPhysicalMaterial({color:color, roughness:.18, metalness:.05,
+        transparent:true, opacity:op, clearcoat:.7, clearcoatRoughness:.25});
+    }
+    var shapes = [];
+    function add(geo, color, op, x, y, z, s){
+      var m = new THREE.Mesh(geo, mat(color, op));
+      m.position.set(x,y,z); m.scale.setScalar(s);
+      m.userData = {baseY:y, speed:.5+Math.random()*.7, phase:Math.random()*Math.PI*2,
+                    rx:(Math.random()-.5)*.006, ry:(Math.random()-.5)*.008};
+      group.add(m); shapes.push(m); return m;
+    }
+    /* a soft torus "smile arc", glass spheres and a faceted gem */
+    add(new THREE.TorusGeometry(2.5,.62,28,72), 0x37c8d9, .82, 6.2, 2.2, -2.5, 1);
+    add(new THREE.IcosahedronGeometry(1.15,0), 0x0e7c86, .85, -6.6, 2.6, -1.5, 1);
+    add(new THREE.SphereGeometry(.85,40,40), 0xbdeef3, .9, -5.6,-2.4, .5, 1);
+    add(new THREE.SphereGeometry(.5,36,36), 0x7ad9c2, .7, 6.9,-2.4, .8, 1);
+    add(new THREE.SphereGeometry(.34,32,32), 0x0e7c86, .75, 3.4, 3.4, 1.2, 1);
+    add(new THREE.TorusGeometry(.8,.26,22,56), 0xe8c98f, .95, -7.3,-.4,-2, 1);
+    add(new THREE.OctahedronGeometry(.62,0), 0x37c8d9, .9, .2,-3.6,-1, 1);
+    for(var i=0;i<26;i++){
+      add(new THREE.SphereGeometry(.05+Math.random()*.07,14,14), 0x37c8d9, .55,
+          (Math.random()-.5)*17, (Math.random()-.5)*8.5, -3+Math.random()*4, 1);
+    }
+
+    function resize(){
+      var w = canvas.clientWidth, h = canvas.clientHeight;
+      renderer.setSize(w, h, false);
+      camera.aspect = w/h; camera.updateProjectionMatrix();
+      group.position.x = w < 700 ? 2.6 : 0;
+    }
+    window.addEventListener("resize", resize); resize();
+
+    var visible = true;
+    new IntersectionObserver(function(en){ visible = en[0].isIntersecting; }).observe(canvas);
+    var clock = new THREE.Clock();
+    (function tick(){
+      requestAnimationFrame(tick);
+      if(!visible) return;
+      var t = clock.getElapsedTime();
+      shapes.forEach(function(m){
+        m.position.y = m.userData.baseY + Math.sin(t*m.userData.speed + m.userData.phase)*.28;
+        m.rotation.x += m.userData.rx; m.rotation.y += m.userData.ry;
+      });
+      group.rotation.y += ((mouse.x*.35) - group.rotation.y)*.045;
+      group.rotation.x += ((mouse.y*.22) - group.rotation.x)*.045;
+      renderer.render(scene, camera);
+    })();
+  }catch(err){ canvas.style.display = "none"; }
+})();
 </script>
 </body>
 </html>
