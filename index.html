@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Northgate Dental Studio — Demo Website</title>
+<meta name="description" content="Demo website for a modern dental clinic: treatments, online appointment request, opening hours and contact.">
+<style>
+:root{--ink:#12303a;--teal:#0e7c86;--teal2:#0a5f68;--mint:#e7f5f3;--sand:#f7f3ec;--line:#d8e6e4;--muted:#5b737a;--radius:18px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.55}
+a{color:inherit;text-decoration:none}.wrap{max-width:1120px;margin:auto;padding:0 22px}
+header{position:sticky;top:0;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:10}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:15px 0}
+.logo{font-weight:800;letter-spacing:-.02em;font-size:1.12rem}.logo span{color:var(--teal)}
+.links{display:flex;gap:24px;color:var(--muted);font-weight:600;font-size:.95rem}.links a:hover{color:var(--teal)}
+.btn{display:inline-block;background:var(--teal);color:#fff;padding:12px 20px;border-radius:999px;font-weight:700;border:0;cursor:pointer;font-size:.98rem}
+.btn:hover{background:var(--teal2)}.btn.ghost{background:#fff;color:var(--teal);border:1.5px solid var(--teal)}
+.hero{background:linear-gradient(135deg,var(--mint),#fff 62%,var(--sand));padding:72px 0 62px}
+.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:.78rem;font-weight:800;color:var(--teal)}
+h1{font-size:clamp(2.3rem,5.4vw,4rem);line-height:1.04;letter-spacing:-.035em;margin:.35em 0 .3em;max-width:13ch}
+.lead{font-size:1.14rem;color:var(--muted);max-width:56ch}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:0 18px 45px rgba(18,48,58,.08)}
+.card h2{margin-top:0;letter-spacing:-.02em}
+label{display:block;font-weight:700;font-size:.9rem;margin:14px 0 6px}
+input,select,textarea{width:100%;padding:12px 13px;border:1.5px solid var(--line);border-radius:12px;font:inherit;background:#fff}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--teal);border-color:transparent}
+.slots{display:flex;flex-wrap:wrap;gap:8px}.slot{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;cursor:pointer;font-weight:700}
+.slot[aria-pressed="true"]{background:var(--teal);color:#fff;border-color:var(--teal)}
+.note{font-size:.86rem;color:var(--muted)}#done{display:none;background:var(--mint);border-radius:12px;padding:14px;margin-top:16px;font-weight:600}
+section{padding:66px 0}h2.title{font-size:clamp(1.7rem,3.4vw,2.5rem);letter-spacing:-.03em;margin:.2em 0 .35em}
+.sub{color:var(--muted);max-width:62ch}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+.treat{border:1px solid var(--line);border-radius:var(--radius);padding:24px;background:#fff}
+.treat .icon{font-size:1.7rem}.treat h3{margin:.5em 0 .3em}.treat p{color:var(--muted);margin:0}
+.treat button{margin-top:16px;background:none;border:0;color:var(--teal);font-weight:800;cursor:pointer;padding:0;font-size:.95rem}
+.band{background:var(--ink);color:#fff}.band .sub{color:#bcd2d6}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+.step{border:1px solid rgba(255,255,255,.18);border-radius:var(--radius);padding:24px}.step b{color:#7fd1d9;font-size:1.4rem}
+.faq details{border-bottom:1px solid var(--line);padding:18px 2px}.faq summary{font-weight:750;cursor:pointer}.faq p{color:var(--muted)}
+.hours{display:grid;grid-template-columns:1fr 1fr;gap:18px}.hours .card{box-shadow:none}
+footer{background:var(--sand);padding:38px 0;color:var(--muted);font-size:.92rem}
+@media(max-width:820px){.links{display:none}.hero-grid,.grid,.steps,.hours{grid-template-columns:1fr}.hero{padding:48px 0}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="logo" href="#">Northgate <span>Dental Studio</span></a>
+  <nav class="links"><a href="#treatments">Treatments</a><a href="#visit">Your visit</a><a href="#faq">Questions</a><a href="#contact">Contact</a></nav>
+  <a class="btn" href="#book">Book a visit</a>
+</div></header>
+
+<main>
+<div class="hero"><div class="wrap hero-grid">
+  <div>
+    <div class="eyebrow">Gentle, modern dentistry</div>
+    <h1>A healthier smile, without the stress.</h1>
+    <p class="lead">Check-ups, cleaning, whitening and implants — explained clearly, priced honestly, and booked in under a minute. New patients welcome.</p>
+    <p><a class="btn" href="#book">Request an appointment</a> <a class="btn ghost" href="#treatments">See treatments</a></p>
+    <p class="note">Same-week appointments · Evening slots twice a week · Clear prices before treatment starts</p>
+  </div>
+  <form class="card" id="book" novalidate>
+    <h2>Request an appointment</h2>
+    <label for="name">Your name</label><input id="name" required autocomplete="name" placeholder="Full name">
+    <label for="phone">Phone or WhatsApp</label><input id="phone" required autocomplete="tel" placeholder="+44 ...">
+    <label for="treatment">Treatment</label>
+    <select id="treatment"><option>Check-up &amp; clean</option><option>Teeth whitening</option><option>Dental implant consultation</option><option>Braces / clear aligners</option><option>Tooth pain — urgent</option><option>Children's dentistry</option></select>
+    <label>Preferred time</label>
+    <div class="slots" id="slots">
+      <button type="button" class="slot" aria-pressed="true">Morning</button>
+      <button type="button" class="slot" aria-pressed="false">Afternoon</button>
+      <button type="button" class="slot" aria-pressed="false">Evening</button>
+    </div>
+    <p style="margin-top:20px"><button class="btn" type="submit" style="width:100%">Send request</button></p>
+    <p class="note">Demo form — in the live version this goes straight to the clinic by email or WhatsApp.</p>
+    <div id="done" role="status"></div>
+  </form>
+</div></div>
+
+<section id="treatments"><div class="wrap">
+  <div class="eyebrow">Treatments</div><h2 class="title">Everything your smile needs, in one place</h2>
+  <p class="sub">Tap a treatment and it is added to the booking form for you — no phone tag, no waiting on hold.</p>
+  <div class="grid" id="treatGrid"></div>
+</div></section>
+
+<section class="band" id="visit"><div class="wrap">
+  <div class="eyebrow" style="color:#7fd1d9">Your visit</div><h2 class="title">Three simple steps</h2>
+  <p class="sub">Most patients tell us the hardest part was deciding to come. We make the rest easy.</p>
+  <div class="steps">
+    <div class="step"><b>1</b><h3>Book online</h3><p>Pick a treatment and a time that suits you. We confirm by message the same day.</p></div>
+    <div class="step"><b>2</b><h3>Clear plan &amp; price</h3><p>You see exactly what we recommend and what it costs — before anything starts.</p></div>
+    <div class="step"><b>3</b><h3>Gentle treatment</h3><p>Modern, pain-free techniques, and a reminder before your next check-up.</p></div>
+  </div>
+</div></section>
+
+<section class="faq" id="faq"><div class="wrap">
+  <div class="eyebrow">Questions</div><h2 class="title">Before you ask</h2>
+  <details><summary>Do you accept new patients?</summary><p>Yes. Your first visit includes a full check-up, X-rays if needed, and a written treatment plan with prices.</p></details>
+  <details><summary>What if I have tooth pain today?</summary><p>Choose “Tooth pain — urgent” in the booking form or call us. We keep emergency slots every day.</p></details>
+  <details><summary>Can I pay in instalments?</summary><p>For larger treatments such as implants and aligners, monthly payment plans are available. Ask us at your consultation.</p></details>
+  <details><summary>Is parking available?</summary><p>Yes — free patient parking is available next to the clinic, with step-free access throughout.</p></details>
+</div></section>
+
+<section id="contact" style="padding-top:0"><div class="wrap hours">
+  <div class="card"><h2>Opening hours</h2><p>Monday – Friday<br><strong>8:30 – 18:00</strong></p><p>Tuesday &amp; Thursday evenings<br><strong>until 20:00</strong></p><p>Saturday<br><strong>9:00 – 14:00</strong></p></div>
+  <div class="card"><h2>Find us</h2><p>Northgate Dental Studio<br>12 Market Street<br>Your City</p><p><strong>Phone / WhatsApp:</strong> +44 0000 000000<br><strong>Email:</strong> hello@yourclinic.example</p><p class="note">In the live version: real address, tap-to-call, WhatsApp button and Google Maps directions.</p></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <strong>Northgate Dental Studio</strong> — demo website built by Awal Jan Hematyar to show what a clinic website can look like. Sample name, hours and contact details; replaced with the clinic's real information in the live version.
+  <br>Portfolio: <a href="https://hematyar-professional-portfolio.vercel.app/" style="color:var(--teal);font-weight:700">hematyar-professional-portfolio.vercel.app</a>
+</div></footer>
+
+<script>
+const treatments=[
+ ["🦷","Check-up & clean","A full examination, professional cleaning and honest advice — the foundation of a healthy smile."],
+ ["✨","Teeth whitening","Safe, dentist-led whitening for a brighter smile in one visit, with results that last."],
+ ["🔩","Dental implants","A permanent, natural-feeling replacement for missing teeth, planned in 3D for precision."],
+ ["😁","Clear aligners","Straighten your teeth discreetly, with removable aligners and a preview of your future smile."],
+ ["👧","Children's dentistry","Friendly, patient care that helps children feel relaxed about the dentist from day one."],
+ ["🚑","Emergency care","Tooth pain, a broken tooth or a lost filling — same-day emergency appointments."]];
+const grid=document.getElementById('treatGrid');
+treatments.forEach(([icon,name,text])=>{
+  const d=document.createElement('article');d.className='treat';
+  d.innerHTML=`<div class="icon">${icon}</div><h3>${name}</h3><p>${text}</p>`;
+  const b=document.createElement('button');b.textContent='Book this →';
+  b.onclick=()=>{const s=document.getElementById('treatment');
+    [...s.options].forEach(o=>{if(name.toLowerCase().includes(o.text.split(' ')[0].toLowerCase().replace('&',''))||o.text.toLowerCase().includes(name.split(' ')[0].toLowerCase()))s.value=o.value||o.text;});
+    document.getElementById('book').scrollIntoView({behavior:'smooth'});};
+  d.appendChild(b);grid.appendChild(d);});
+let slot='Morning';
+document.querySelectorAll('.slot').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.slot').forEach(x=>x.setAttribute('aria-pressed','false'));
+  b.setAttribute('aria-pressed','true');slot=b.textContent;});
+document.getElementById('book').addEventListener('submit',e=>{
+  e.preventDefault();
+  const name=document.getElementById('name').value.trim();
+  const phone=document.getElementById('phone').value.trim();
+  const done=document.getElementById('done');done.style.display='block';
+  if(!name||!phone){done.textContent='Please add your name and phone number so the clinic can confirm.';return;}
+  const t=document.getElementById('treatment').value;
+  done.textContent=`Thank you, ${name}. Your request for “${t}” (${slot.toLowerCase()}) is ready — in the live version the clinic receives it instantly and confirms by message.`;});
+</script>
+</body>
+</html>
